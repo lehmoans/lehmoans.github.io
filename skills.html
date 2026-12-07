@@ -90,7 +90,14 @@
     .orbit-map:after { height:1px; width:88%; top:50%; left:6%; }
     .orbit-map .tree-root { position:absolute; z-index:3; top:50%; left:50%; transform:translate(-50%,-50%); width:300px; display:grid; grid-template-columns:1fr; gap:10px; margin:0; padding:16px; border:1px solid rgba(159,232,112,.48); border-radius:50%; background:radial-gradient(circle,#18231d 0%,#101719 72%); box-shadow:0 0 0 10px rgba(12,17,21,.82),0 0 42px rgba(159,232,112,.18); }
     .orbit-map .tree-root:after { display:none; }
+    .orbit-map .tree-root { width:360px; grid-template-columns:repeat(2,minmax(0,1fr)); border-radius:50%; padding:18px; gap:8px; }
     .orbit-map .parent-node { padding:11px 14px; border-radius:3px; }
+    .orbit-map .parent-node strong { font-size:15px; }
+    .orbit-map .parent-node p { font-size:10px; }
+    .skill-group { display:flex; flex-direction:column; gap:7px; margin:0 0 12px; }
+    .skill-group-title { color:var(--accent); font:10px "DM Mono",monospace; letter-spacing:.08em; text-transform:uppercase; padding:3px 0 2px; }
+    .skill-nested { margin-left:12px; padding-left:10px; border-left:1px solid rgba(159,232,112,.22); display:flex; flex-direction:column; gap:7px; }
+
     .orbit-map .parent-node strong { font-size:17px; }
     .orbit-map .parent-node p { margin-top:2px; }
     .orbit-map .tree-grid { position:relative; z-index:1; width:100%; min-height:1120px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:190px 240px; padding:35px 25px; align-items:center; }
@@ -230,81 +237,105 @@
           </div>
         </div>
 
-        <div class="orbit-map rings-view" aria-label="Interactive concentric skill rings grouped by discipline">
+        <div class="orbit-map rings-view" aria-label="Interactive concentric skill rings grouped by four core skills">
           <div class="orbit-rings" aria-hidden="true"></div>
           <div class="tree-root">
-            <button class="parent-node core-node" data-name="Simulation" data-detail="Computationally representing physical systems, solving governing equations and interpreting engineering behaviour." data-software="ANSYS Fluent; ANSYS Workbench / Mechanical; Python; MonARCH HPC" data-projects="<a href='https://lehmoans.github.io/#rotary-heart-pump'>Rotary Heart Pump CFD</a>; <a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Heart Pump FSI</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>High-Powered Rocketry</a>; <a href='https://lehmoans.github.io/#research'>Viscoelastic Liquid-Bridge Capstone</a>">
-              <small>Core skill 01</small><strong>Simulation</strong><p>Modelling physical systems</p>
+            <button class="parent-node core-node" data-name="Simulation" data-detail="Numerical simulation of fluid and structural behaviour, including CFD, FEA, fluid–structure interaction and simulation automation." data-software="ANSYS Fluent; ANSYS Mechanical; ANSYS Workbench; Abaqus; SpaceClaim" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Membrane Heart Pump</a>; <a href='https://lehmoans.github.io/#rotary-heart-pump'>Rotary Heart Pump</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR Rocketry Design Analysis</a>; <a href='https://lehmoans.github.io/autofluent.html'>AutoFluent</a>">
+              <small>Core skill 01</small><strong>Simulation</strong><p>CFD, FEA &amp; coupled analysis</p>
             </button>
-            <button class="parent-node core-node" data-name="Coding" data-detail="Building computational tools, engineering models, analysis scripts and repeatable simulation workflows." data-software="Python; Cython; Bash; Git / GitHub; HTML / CSS / JavaScript; MATLAB (needs project confirmation)" data-projects="<a href='https://github.com/lehmoans/plant_model'>Pipe Flow &amp; Plant Water-Transport Models</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations / AutoFluent</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>High-Powered Rocketry</a>; <a href='https://github.com/lehmoans/lehmoans.github.io'>Portfolio website</a>">
-              <small>Core skill 02</small><strong>Coding</strong><p>Building computational tools</p>
+            <button class="parent-node core-node" data-name="Modelling" data-detail="Developing mathematical and computational representations of dynamic systems and interacting physical phenomena." data-software="Python; Cython; numerical modelling tools" data-projects="<a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR / SATURN 6DOF model</a>; <a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation article</a>">
+              <small>Core skill 02</small><strong>Modelling</strong><p>Dynamic systems &amp; multiphysics</p>
+            </button>
+            <button class="parent-node core-node" data-name="HPC" data-detail="High-performance computing workflows for running and managing computational research and simulation workloads." data-software="MonARCH HPC; Bash; Python" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation research</a>">
+              <small>Core skill 03</small><strong>HPC</strong><p>Simulation workflow orchestration</p>
+            </button>
+            <button class="parent-node core-node" data-name="Coding" data-detail="Programming languages and version-control tools used to build, maintain and share computational engineering work." data-software="Python; Cython; MATLAB; Bash; Git; GitHub" data-projects="<a href='https://github.com/lehmoans'>GitHub profile</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations / AutoFluent</a>">
+              <small>Core skill 04</small><strong>Coding</strong><p>Languages &amp; version control</p>
             </button>
           </div>
-                  <div class="tree-grid">
-          <article class="tree-card">
-            <small>Simulation branch 01</small>
-            <button class="branch-node" data-group="cfd" data-name="CFD" data-detail="Fluid-flow modelling, transport, pressure and velocity fields, and performance prediction." data-software="ANSYS Fluent; Fluent Meshing; k-ω SST; power-law blood model" data-projects="<a href='https://lehmoans.github.io/#rotary-heart-pump'>Rotary Heart Pump CFD</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>High-Mach Rocket CFD</a>"><strong>CFD</strong></button>
-            <p class="summary">Fluid flow, transport, pressure and velocity fields, and performance prediction.</p>
-            <div class="skill-list">
-              <button class="skill demonstrated" data-status="demonstrated" data-name="CFD setup and solution" data-detail="Demonstrated through ANSYS Fluent work on rotary heart-pump flow and high-Mach rocket-flow simulations." data-software="ANSYS Fluent" data-projects="<a href='https://lehmoans.github.io/#projects'>Rotary Heart Pump CFD</a>; <a href='https://lehmoans.github.io/#projects'>High-Mach Rocket CFD</a>">CFD setup & solution</button>
-              <button class="skill applied" data-status="applied" data-name="Meshing" data-detail="Applied in Fluent, including rotational and stationary fluid regions for a rotary pump." data-software="ANSYS Fluent Meshing" data-projects="<a href='https://lehmoans.github.io/#projects'>Rotary Heart Pump CFD</a>">Meshing</button>
-              <button class="skill applied" data-status="applied" data-name="Turbulence modelling" data-detail="Applied a steady k-ω SST model in the rotary heart-pump CFD workflow." data-software="ANSYS Fluent; k-ω SST" data-projects="<a href='https://lehmoans.github.io/#projects'>Rotary Heart Pump CFD</a>">Turbulence modelling</button>
-              <button class="skill applied" data-status="applied" data-name="Non-Newtonian rheology" data-detail="Used a power-law approximation for blood in the rotary pump model." data-software="ANSYS Fluent; power-law blood model" data-projects="<a href='https://lehmoans.github.io/#projects'>Rotary Heart Pump CFD</a>">Non-Newtonian rheology</button>
-              <button class="skill applied" data-status="applied" data-name="High-Mach flow" data-detail="Contributed to high-Mach rocket-flow simulation as part of Monash High-Powered Rocketry's Dynamics team." data-software="ANSYS Fluent; MonARCH HPC" data-projects="<a href='https://lehmoans.github.io/#projects'>High-Powered Rocketry</a>">High-Mach flow</button>
-              <button class="skill interest" data-status="developing" data-name="Transient CFD" data-detail="A development direction for more realistic pulsatile and mechanical-heart behaviour." data-software="No completed project toolchain documented" data-projects="Development direction: <a href='https://lehmoans.github.io/#projects'>Pulsatile Heart Pump</a>">Transient CFD</button>
-              <button class="skill interest" data-status="developing" data-name="Low-Reynolds-number blood flow" data-detail="Research interest involving blood rheology and flow behaviour at low Reynolds numbers." data-software="No specific software documented" data-projects="Research interest related to <a href='https://lehmoans.github.io/#projects'>heart-pump modelling</a>">Low-Reynolds-number flow</button>
-              <button class="skill applied" data-status="applied" data-name="CFD result interpretation" data-detail="Analysed simulation output for heart-pump and rocket projects, including discrepancies with experiments and model limitations." data-software="ANSYS Fluent; Python" data-projects="<a href='https://lehmoans.github.io/#projects'>Heart Pump CFD</a>; <a href='https://lehmoans.github.io/#projects'>Rocketry simulation</a>">Result interpretation</button>
-            </div>
-          </article>
 
-          <article class="tree-card">
-            <small>Simulation branch 02</small>
-            <button class="branch-node" data-group="fea" data-name="FEA" data-detail="Structural response, deformation and material behaviour." data-software="ANSYS Mechanical; ANSYS Workbench; Abaqus (listed in CV)" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Heart Pump FSI</a>; no standalone Abaqus case study linked"><strong>FEA</strong></button>
-            <p class="summary">Structural response, deformation, material behaviour and stress analysis.</p>
-            <div class="skill-list">
-              <button class="skill applied" data-status="applied" data-name="Finite element analysis" data-detail="FEA is listed in the CV with ANSYS Mechanical and Abaqus. The portfolio also documents structural simulation challenges in the heart-pump work." data-software="ANSYS Mechanical; Abaqus (CV-listed)" data-projects="<a href='https://lehmoans.github.io/#projects'>Pulsatile Heart Pump FSI</a>; no standalone Abaqus case study linked">FEA</button>
-              <button class="skill applied" data-status="applied" data-name="Hyperelastic materials" data-detail="Investigated hyperelastic material limitations while diagnosing solution difficulties in a membrane design requiring large elastic deformation." data-software="ANSYS Workbench / Mechanical" data-projects="<a href='https://lehmoans.github.io/#projects'>Pulsatile Heart Pump FSI</a> — investigated during membrane deformation work">Hyperelastic materials</button>
-              <button class="skill applied" data-status="applied" data-name="Structural deformation" data-detail="Worked with structural deformation as part of the pulsatile heart-pump FSI method. Large membrane deformation remained a documented challenge." data-software="ANSYS Workbench / Mechanical" data-projects="<a href='https://lehmoans.github.io/#projects'>Pulsatile Heart Pump FSI</a>">Structural deformation</button>
-              <button class="skill developing" data-status="developing" data-name="Large-deformation analysis" data-detail="A development area: the intended large membrane deformation could not be simulated reliably in the documented project." data-software="ANSYS Workbench / Mechanical (attempted)" data-projects="<a href='https://lehmoans.github.io/#projects'>Pulsatile Heart Pump FSI</a> — unresolved development challenge">Large-deformation analysis</button>
-              <button class="skill applied" data-status="applied" data-name="ANSYS Mechanical" data-detail="Listed in the CV as an FEA tool; Workbench was used for the coupled heart-pump simulation workflow." data-software="ANSYS Mechanical; ANSYS Workbench" data-projects="<a href='https://lehmoans.github.io/#projects'>Pulsatile Heart Pump FSI</a>; also listed in CV">ANSYS Mechanical</button>
-              <button class="skill applied" data-status="applied" data-name="Abaqus" data-detail="Listed in the CV under FEA software. No specific Abaqus project is detailed in the portfolio." data-software="Abaqus (listed in CV)" data-projects="No specific Abaqus project currently linked">Abaqus</button>
-            </div>
-          </article>
+          <div class="tree-grid">
+            <article class="tree-card">
+              <small>Core skill 01</small>
+              <button class="branch-node" data-group="simulation" data-name="Simulation" data-detail="Simulation skills grouped into finite element analysis, computational fluid dynamics, coupled simulation and automation." data-software="ANSYS Mechanical; Abaqus; ANSYS Fluent; SpaceClaim; ANSYS Workbench" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Membrane Heart Pump</a>; <a href='https://lehmoans.github.io/#rotary-heart-pump'>Rotary Heart Pump</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR Rocketry</a>"><strong>Simulation</strong></button>
+              <p class="summary">FEA, CFD, coupled analysis and automation.</p>
+              <div class="skill-list">
+                <div class="skill-group">
+                  <div class="skill-group-title">FEA</div>
+                  <button class="skill applied" data-status="applied" data-name="Hyper-elastic deformation" data-detail="Hyper-elastic membrane deformation investigated as part of the pulsatile membrane heart-pump work. Large deformation remained a modelling challenge." data-software="ANSYS Mechanical" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Membrane Heart Pump</a>">Hyper-elastic deformation</button>
+                  <button class="skill applied" data-status="applied" data-name="Structural deformation" data-detail="Structural deformation analysis associated with the pulsatile membrane heart-pump project." data-software="ANSYS Mechanical; Abaqus" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Membrane Heart Pump</a>">Structural deformation</button>
+                </div>
+                <div class="skill-group">
+                  <div class="skill-group-title">CFD</div>
+                  <div class="skill-nested">
+                    <div class="skill-group-title">Subsonic → Viscid</div>
+                    <button class="skill demonstrated" data-status="demonstrated" data-name="Steady-state subsonic CFD" data-detail="Steady-state viscous subsonic CFD applied to the rotary heart-pump flow analysis." data-software="ANSYS Fluent; SpaceClaim" data-projects="<a href='https://lehmoans.github.io/#rotary-heart-pump'>Rotary Heart Pump</a>">Steady state — Rotary Heart Pump</button>
+                    <button class="skill developing" data-status="developing" data-name="Transient-state CFD" data-detail="Transient CFD identified for the pulsatile membrane heart-pump project. Treat this as a developing area unless completed transient results are available." data-software="ANSYS Fluent; SpaceClaim" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Membrane Heart Pump</a>">Transient state — Pulsatile Membrane Heart Pump</button>
+                  </div>
+                  <div class="skill-nested">
+                    <div class="skill-group-title">Supersonic</div>
+                    <button class="skill demonstrated" data-status="demonstrated" data-name="Supersonic CFD" data-detail="Supersonic / high-Mach flow analysis undertaken for the high-powered rocketry design work." data-software="ANSYS Fluent; SpaceClaim" data-projects="<a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR Rocketry Design Analysis</a>">Supersonic — MHPR Rocketry</button>
+                  </div>
+                </div>
+                <div class="skill-group">
+                  <div class="skill-group-title">Coupled → FSI</div>
+                  <button class="skill demonstrated" data-status="demonstrated" data-name="Fluid–structure interaction" data-detail="Coupled fluid and structural simulation work for the pulsatile membrane heart-pump concept. Small-deformation coupled simulations were completed; large-deformation behaviour remained unresolved." data-software="ANSYS Workbench (Fluent + Mechanical)" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Membrane Heart Pump</a>">Fluid–structure interaction</button>
+                </div>
+                <div class="skill-group">
+                  <div class="skill-group-title">Automation</div>
+                  <button class="skill developing" data-status="developing" data-name="AutoFluent" data-detail="Configuration-driven automation framework for organising and executing ANSYS Fluent workflows; currently in development." data-software="Python; AutoFluent" data-projects="<a href='https://lehmoans.github.io/autofluent.html'>AutoFluent</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations repository</a>">AutoFluent</button>
+                </div>
+              </div>
+            </article>
 
-          <article class="tree-card">
-            <small>Simulation branch 03</small>
-            <button class="branch-node" data-group="coupled" data-name="Coupled / Multiphysics" data-detail="Connecting interacting physical domains, especially fluid flow and structural motion." data-software="ANSYS Workbench; ANSYS Fluent; ANSYS Mechanical; UDF approaches investigated" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Heart Pump FSI</a>; <a href='https://tinyurl.com/ysvwvvh9' target='_blank' rel='noopener'>project report ↗</a>"><strong>Coupled / Multiphysics</strong></button>
-            <p class="summary">Connecting interacting physical domains, especially fluid flow and structural motion.</p>
-            <div class="skill-list">
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Fluid–structure interaction" data-detail="Researched and conducted FSI simulations for a pulsatile heart-pump concept using ANSYS Workbench, successfully simulating small-deformation coupled systems." data-software="ANSYS Workbench; Fluent / Mechanical" data-projects="<a href='https://lehmoans.github.io/#projects'>Pulsatile Heart Pump FSI</a>; <a href='https://tinyurl.com/ysvwvvh9' target='_blank' rel='noopener'>project report ↗</a>">Fluid–structure interaction</button>
-              <button class="skill applied" data-status="applied" data-name="Coupled-domain modelling" data-detail="Designed the simulation method for a coupled fluid and structural heart-pump system; experience includes small-deformation coupling." data-software="ANSYS Workbench; Fluent; Mechanical" data-projects="<a href='https://lehmoans.github.io/#projects'>Pulsatile Heart Pump FSI</a>">Coupled-domain modelling</button>
-              <button class="skill developing" data-status="developing" data-name="Large-deformation FSI" data-detail="A documented challenge rather than a demonstrated strength: the intended large membrane deformation could not be simulated reliably." data-software="ANSYS Workbench; UDF approaches investigated" data-projects="<a href='https://lehmoans.github.io/#projects'>Pulsatile Heart Pump FSI</a> — documented challenge, not completed result">Large-deformation FSI</button>
-              <button class="skill developing" data-status="developing" data-name="User-defined functions" data-detail="Investigated UDF-based approaches for the FSI workflow; implementation complexity was a limiting factor." data-software="ANSYS Fluent UDF workflow (investigated)" data-projects="<a href='https://lehmoans.github.io/#projects'>Pulsatile Heart Pump FSI</a> — explored, no standalone UDF project">User-defined functions</button>
-              <button class="skill applied" data-status="applied" data-name="Model assessment" data-detail="Documented limitations of steady moving-rotor CFD and investigated mesh, material and formulation causes of simulation failure." data-software="ANSYS Fluent; ANSYS Workbench" data-projects="<a href='https://lehmoans.github.io/#projects'>Heart Pump CFD and FSI</a>">Model assessment</button>
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Six-degree-of-freedom simulation" data-detail="Maintained and added features to an in-house 6-DOF rocket flight simulator, including ballast calculation and slosh modelling." data-software="Python; in-house 6-DOF simulator; MonARCH HPC" data-projects="<a href='https://lehmoans.github.io/#projects'>High-Powered Rocketry</a>">6-DOF system simulation</button>
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Adaptive spatial solver" data-detail="Implemented an adaptive spatial solver for the viscoelastic liquid-bridge capstone project, reducing solve time by up to 40%." data-software="Python / scientific-computing workflow; MonARCH HPC" data-projects="<a href='https://lehmoans.github.io/#research'>Viscoelastic Liquid-Bridge Capstone</a> — up to 40% solve-time reduction">Adaptive spatial solver</button>
-              <button class="skill demonstrated" data-status="demonstrated" data-name="High-performance computing" data-detail="Prepared and ran simulations on Monash's supercomputer / MonARCH environment for research and rocket projects." data-software="MonARCH (Monash HPC); Linux command line; Bash" data-projects="<a href='https://lehmoans.github.io/#research'>Liquid-Bridge Capstone</a>; <a href='https://lehmoans.github.io/#projects'>High-Powered Rocketry</a>">High-performance computing</button>
-              <button class="skill applied" data-status="applied" data-name="Verification awareness" data-detail="Identified discrepancies between CFD and experiment and recognised the need to refine assumptions and verify numerical approximations. A formal independent validation workflow is not claimed." data-software="ANSYS Fluent; simulation-to-experiment comparison" data-projects="<a href='https://lehmoans.github.io/#projects'>Rotary Heart Pump CFD</a> — discrepancies identified; formal V&amp;V not claimed">Verification awareness</button>
-              <button class="skill applied" data-status="applied" data-name="Simulation data analysis" data-detail="Analysed simulation and flight data to determine rocket performance and contributed analysis for engineering reports." data-software="Python; simulation post-processing" data-projects="<a href='https://lehmoans.github.io/#projects'>High-Powered Rocketry</a>; <a href='https://lehmoans.github.io/#projects'>Heart Pump CFD</a>">Simulation data analysis</button>
-            </div>
-          </article>
+            <article class="tree-card">
+              <small>Core skill 02</small>
+              <button class="branch-node" data-group="modelling" data-name="Modelling" data-detail="Mathematical and computational modelling of dynamic systems and multiphysics phenomena." data-software="Python; Cython" data-projects="<a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR / SATURN</a>; <a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation article</a>"><strong>Modelling</strong></button>
+              <p class="summary">Dynamic systems and multiphysics models.</p>
+              <div class="skill-list">
+                <div class="skill-group">
+                  <div class="skill-group-title">Dynamic Systems Modelling</div>
+                  <button class="skill demonstrated" data-status="demonstrated" data-name="6DOF rocket trajectory modelling" data-detail="Six-degree-of-freedom rocket trajectory modelling associated with the SATURN flight simulator and Monash High-Powered Rocketry." data-software="Python; Cython" data-projects="<a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR — SATURN</a>">6DOF Rocket Trajectory Modelling (SATURN)</button>
+                </div>
+                <div class="skill-group">
+                  <div class="skill-group-title">Multiphysics Modelling</div>
+                  <button class="skill demonstrated" data-status="demonstrated" data-name="Droplet formation in viscoelastic polymer solutions" data-detail="Modelling droplet formation in viscoelastic polymer solutions as part of the liquid-bridge research project." data-software="Computational modelling; HPC research workflow" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Research article</a>">Droplet formation in viscoelastic polymer solutions</button>
+                </div>
+              </div>
+            </article>
 
-          <article class="tree-card">
-            <small>Core skill group 02</small>
-            <button class="branch-node" data-group="coding" data-name="Coding" data-detail="Programming tools for engineering models, analysis and automation." data-software="Python; Cython; Bash; Git / GitHub; HTML / CSS / JavaScript; MATLAB (needs confirmation)" data-projects="<a href='https://github.com/lehmoans/plant_model'>plant_model</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations</a>; <a href='https://lehmoans.github.io/autofluent.html'>AutoFluent</a>; <a href='https://github.com/lehmoans/lehmoans.github.io'>Portfolio source</a>"><strong>Coding</strong></button>
-            <p class="summary">Programming tools used to develop engineering models, process results and automate workflows.</p>
-            <div class="skill-list">
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Python" data-detail="Self-taught through the high-powered rocketry simulation project and used in computational engineering work, including solver and automation projects." data-software="Python; scientific-computing libraries (packages not specified)" data-projects="<a href='https://github.com/lehmoans/plant_model'>Pipe Flow &amp; Plant Water-Transport Models</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations / AutoFluent</a>; <a href='https://lehmoans.github.io/#projects'>High-Powered Rocketry</a>">Python</button>
-              <button class="skill developing" data-status="developing" data-name="MATLAB" data-detail="Added as a coding skill at your direction. The portfolio evidence provided so far does not identify a specific MATLAB project or level of use, so this should be confirmed and supported with an example." data-software="MATLAB — usage level needs confirmation" data-projects="No specific MATLAB project linked yet">MATLAB</button>
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Cython" data-detail="Listed in the CV as a programming language/tool. The portfolio does not yet describe a specific Cython project." data-software="Cython (CV-listed)" data-projects="No specific Cython project linked yet">Cython</button>
-              <button class="skill applied" data-status="applied" data-name="Bash" data-detail="Bash is listed in the CV; HPC simulation experience also implies command-line workflow exposure." data-software="Bash; Linux shell / HPC command line" data-projects="<a href='https://lehmoans.github.io/#research'>Liquid-Bridge Capstone</a>; <a href='https://lehmoans.github.io/#projects'>Rocketry HPC work</a>">Bash</button>
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Git and GitHub" data-detail="GitHub is listed in the CV and used to host engineering and portfolio projects." data-software="Git; GitHub" data-projects="<a href='https://github.com/lehmoans'>GitHub profile</a>; <a href='https://github.com/lehmoans/plant_model'>plant_model</a>; <a href='https://github.com/lehmoans/manasimulations'>manasimulations</a>">Git / GitHub</button>
-              <button class="skill demonstrated" data-status="demonstrated" data-name="HTML, CSS and JavaScript" data-detail="Listed in the CV and used to build this portfolio website." data-software="HTML; CSS; JavaScript" data-projects="<a href='https://github.com/lehmoans/lehmoans.github.io'>Portfolio source</a>; <a href='https://lehmoans.github.io/skills.html'>Skills page</a>">HTML / CSS / JavaScript</button>
-              <button class="skill developing" data-status="developing" data-name="Simulation automation" data-detail="Being developed through AutoFluent: configuration-driven setup, execution and repeatable Fluent workflows across local, mock and HPC contexts." data-software="Python; YAML/config-driven workflows; local, mock and HPC execution" data-projects="<a href='https://lehmoans.github.io/autofluent.html'>AutoFluent technical page</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations repository</a>">Simulation automation</button>
-              <button class="skill developing" data-status="developing" data-name="Modular software architecture" data-detail="AutoFluent is described as a modular reusable framework. This is a developing software-engineering capability, not a claim of production-scale deployment." data-software="Python; configuration files; modular package structure" data-projects="<a href='https://github.com/lehmoans/manasimulations'>ManaSimulations / AutoFluent</a> — in development">Modular architecture</button>
-            </div>
-          </article>
-        </div>
+            <article class="tree-card">
+              <small>Core skill 03</small>
+              <button class="branch-node" data-group="hpc" data-name="HPC" data-detail="Automation and operational workflows for high-performance computing jobs." data-software="MonARCH HPC; Bash; Python" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation research</a>"><strong>HPC</strong></button>
+              <p class="summary">Managing and automating computational workloads.</p>
+              <div class="skill-list">
+                <div class="skill-group">
+                  <button class="skill applied" data-status="applied" data-name="Batch orchestration" data-detail="Batch-job orchestration within the high-performance computing research workflow." data-software="HPC batch environment; Bash" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation research</a>">Batch orchestration</button>
+                  <button class="skill applied" data-status="applied" data-name="Pre- and post-processing automation" data-detail="Automation of preparation and processing tasks around computational simulation runs." data-software="Python; Bash; HPC environment" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation research</a>">Pre- and post-processing automation</button>
+                  <button class="skill applied" data-status="applied" data-name="Error logging and debugging" data-detail="Error logging and debugging as part of managing computational research runs." data-software="HPC environment; scripting tools" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation research</a>">Error logging and debugging</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="tree-card">
+              <small>Core skill 04</small>
+              <button class="branch-node" data-group="coding" data-name="Coding" data-detail="Programming languages and version control used in engineering computation." data-software="Python; Cython; MATLAB; Bash; Git; GitHub" data-projects="<a href='https://github.com/lehmoans'>GitHub profile</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations</a>"><strong>Coding</strong></button>
+              <p class="summary">Languages and version control.</p>
+              <div class="skill-list">
+                <div class="skill-group">
+                  <div class="skill-group-title">Languages</div>
+                  <button class="skill demonstrated" data-status="demonstrated" data-name="Python" data-detail="Used across engineering modelling, rocketry simulation, research computation and automation projects." data-software="Python" data-projects="<a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR Rocketry</a>; <a href='https://github.com/lehmoans/manasimulations'>AutoFluent</a>">Python</button>
+                  <button class="skill applied" data-status="applied" data-name="Cython" data-detail="Cython listed among the programming tools used for computational modelling." data-software="Cython" data-projects="<a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR / SATURN modelling</a>">Cython</button>
+                  <button class="skill developing" data-status="developing" data-name="MATLAB" data-detail="Included as a language in the supplied skills list; a specific project or level of use has not yet been documented." data-software="MATLAB" data-projects="No project link supplied">MATLAB</button>
+                  <button class="skill applied" data-status="applied" data-name="Bash" data-detail="Shell scripting and command-line tooling used in computational and HPC workflows." data-software="Bash; Linux shell" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>HPC research workflow</a>">Bash</button>
+                </div>
+                <div class="skill-group">
+                  <div class="skill-group-title">Version Control</div>
+                  <button class="skill demonstrated" data-status="demonstrated" data-name="Git and GitHub" data-detail="Version control and project hosting through Git and GitHub." data-software="Git; GitHub" data-projects="<a href='https://github.com/lehmoans'>GitHub profile</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations</a>">Git / GitHub</button>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
 
         <div class="crosslinks">
