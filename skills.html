@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Skills map for Sailosi Madanawa — simulation engineering, CFD, multiphysics, numerical methods and scientific software.">
+  <meta property="og:title" content="Sailosi Madanawa | Skills Map">
+  <meta property="og:description" content="An evidence-based map of core engineering, simulation and programming skills.">
+  <title>Sailosi Madanawa | Skills Map</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .skills-hero { padding: 100px 24px 75px; border-bottom: 1px solid var(--line); }
+    .skills-hero-inner, .skills-wrap { max-width: var(--max); margin: auto; }
+    .skills-hero h1 { max-width: 850px; font-size: clamp(46px,7vw,78px); }
+    .skills-hero h1 span { color: var(--accent); }
+    .skills-intro { max-width: 720px; color: var(--muted); font-size: 17px; margin-top: 24px; }
+    .skills-meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+    .meta-pill { border:1px solid var(--line); padding:7px 11px; color:var(--muted); font:11px "DM Mono",monospace; }
+    .skills-wrap { padding: 75px 24px 110px; }
+    .skills-section { margin-top: 75px; }
+    .skills-section:first-child { margin-top: 0; }
+    .skills-section h2 { font-size:clamp(28px,4vw,42px); letter-spacing:-.04em; line-height:1.15; }
+    .section-desc { color:var(--muted); max-width:720px; margin-top:12px; }
+    .legend { display:flex; flex-wrap:wrap; gap:10px 20px; margin-top:28px; color:var(--muted); font-size:12px; }
+    .legend span { display:inline-flex; align-items:center; gap:8px; }
+    .dot { width:8px; height:8px; border-radius:50%; display:inline-block; background:var(--accent); }
+    .dot.applied { background:#83b9e8; } .dot.developing { background:#d7b85d; } .dot.interest { background:#9a8acb; }
+    .tree-root { width:min(440px,100%); margin:40px auto 34px; padding:22px; text-align:center; border:1px solid #52634a; background:linear-gradient(135deg,rgba(159,232,112,.12),rgba(17,22,27,.9)); }
+    .tree-root small, .tree-card small { display:block; color:var(--accent); font:10px "DM Mono",monospace; letter-spacing:.12em; text-transform:uppercase; }
+    .tree-root strong { display:block; font-size:23px; margin-top:6px; }
+    .tree-root p { color:var(--muted); font-size:12px; margin-top:6px; }
+    .tree-trunk { width:1px; height:28px; background:#52634a; margin:auto; }
+    .tree-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; position:relative; }
+    .tree-card { position:relative; background:var(--surface); border:1px solid var(--line); padding:22px; min-width:0; }
+    .tree-card:before { content:""; position:absolute; height:28px; width:1px; background:#52634a; top:-29px; left:50%; }
+    .tree-card h3 { font-size:19px; margin-top:8px; }
+    .tree-card .summary { color:var(--muted); font-size:13px; margin-top:8px; min-height:42px; }
+    .skill-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+    .skill { border:1px solid var(--line); background:#0c1115; padding:6px 9px; color:#d5dde4; font-size:11px; line-height:1.4; cursor:pointer; transition:.18s ease; }
+    .skill:hover, .skill.active { border-color:var(--accent); color:var(--accent); background:rgba(159,232,112,.07); }
+    .skill.applied { border-left:2px solid #83b9e8; }
+    .skill.developing { border-left:2px solid #d7b85d; }
+    .skill.interest { border-left:2px solid #9a8acb; }
+    .skill-detail { margin-top:22px; padding:18px 20px; background:var(--surface-2); border-left:2px solid var(--accent); min-height:90px; }
+    .skill-detail strong { display:block; font-size:14px; }
+    .skill-detail p { color:var(--muted); font-size:13px; margin-top:5px; }
+    .evidence-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:30px; }
+    .evidence { padding:22px; border:1px solid var(--line); background:var(--surface); }
+    .evidence span { color:var(--accent); font:10px "DM Mono",monospace; letter-spacing:.1em; }
+    .evidence h3 { font-size:17px; margin-top:10px; }
+    .evidence p { color:var(--muted); font-size:13px; margin-top:8px; }
+    .crosslinks { margin-top:26px; padding:22px; border:1px solid var(--line); background:var(--surface-2); }
+    .crosslinks h3 { font-size:16px; }
+    .crosslinks p { color:var(--muted); font-size:13px; margin-top:8px; }
+    .crosslinks strong { color:var(--text); }
+    .skill-note { margin-top:26px; padding:18px 20px; border-left:2px solid #d7b85d; background:rgba(215,184,93,.05); color:var(--muted); font-size:13px; }
+    .filter-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:25px; }
+    .filter-btn { cursor:pointer; border:1px solid var(--line); background:transparent; color:var(--muted); padding:8px 12px; font:11px "DM Mono",monospace; }
+    .filter-btn[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); background:rgba(159,232,112,.06); }
+    .tree-card.filtered-out { opacity:.18; }
+    .skill.filtered-out { opacity:.12; }
+    @media(max-width:800px) { .tree-grid { grid-template-columns:1fr; gap:34px; } .tree-card:before { top:-35px; } .evidence-grid { grid-template-columns:1fr 1fr; } }
+    @media(max-width:560px) { .evidence-grid { grid-template-columns:1fr; } .skills-hero { padding-top:75px; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html">SM</a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html#profile">Profile</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="index.html#research">Research</a>
+      <a href="autofluent.html">AutoFluent</a>
+      <a href="cv.html">CV ↗</a>
+      <a href="https://www.linkedin.com/in/sailosimadanawa/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/lehmoans" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="skills-hero">
+      <div class="skills-hero-inner">
+        <p class="eyebrow">CAPABILITY MAP · ENGINEERING · COMPUTATION</p>
+        <h1>Skills that connect<br><span>physics, models and code.</span></h1>
+        <p class="skills-intro">A structured map of my engineering and computational capabilities, organised from core disciplines into practical sub-skills. Each skill is linked to the projects, research or tools where it appears.</p>
+        <div class="skills-meta">
+          <span class="meta-pill">Sailosi Madanawa</span>
+          <span class="meta-pill">Mechanical Engineering & Biomedical Science</span>
+          <span class="meta-pill">Monash University</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="skills-wrap">
+      <section class="skills-section">
+        <p class="eyebrow">01 / SKILL TREE</p>
+        <h2>How my skills fit together</h2>
+        <p class="section-desc">The central capability is computational engineering: translating physical systems into mathematical models, solving them computationally, interpreting the results and improving the workflow. Select any sub-skill to see its evidence and current classification.</p>
+        <div class="legend">
+          <span><i class="dot"></i> Demonstrated in project work</span>
+          <span><i class="dot applied"></i> Applied / working knowledge</span>
+          <span><i class="dot developing"></i> Developing / tool exposure</span>
+          <span><i class="dot interest"></i> Research interest</span>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter skills">
+          <button class="filter-btn" data-filter="all" aria-pressed="true">All skills</button>
+          <button class="filter-btn" data-filter="demonstrated" aria-pressed="false">Demonstrated</button>
+          <button class="filter-btn" data-filter="applied" aria-pressed="false">Applied</button>
+          <button class="filter-btn" data-filter="developing" aria-pressed="false">Developing / interests</button>
+        </div>
+
+        <div class="tree-root">
+          <small>Core professional identity</small>
+          <strong>Computational Engineering</strong>
+          <p>Physical understanding → mathematical formulation → numerical solution → engineering insight</p>
+        </div>
+        <div class="tree-trunk"></div>
+
+        <div class="tree-grid">
+          <article class="tree-card">
+            <small>Core domain 01</small>
+            <h3>Computational Fluid Dynamics</h3>
+            <p class="summary">Modelling fluid flow and extracting performance characteristics from simulated systems.</p>
+            <div class="skill-list">
+              <button class="skill demonstrated" data-status="demonstrated" data-name="CFD setup and solution" data-detail="Demonstrated through ANSYS Fluent work on rotary heart-pump flow and high-Mach rocket-flow simulations.">CFD setup & solution</button>
+              <button class="skill applied" data-status="applied" data-name="Meshing" data-detail="Applied in Fluent, including rotational and stationary fluid regions for a rotary pump. Mesh strategy and quality remain important areas for deeper practice.">Meshing</button>
+              <button class="skill applied" data-status="applied" data-name="Turbulence modelling" data-detail="Applied a steady k-ω SST model in the rotary heart-pump CFD workflow.">Turbulence modelling</button>
+              <button class="skill applied" data-status="applied" data-name="Non-Newtonian rheology" data-detail="Used a power-law approximation for blood in the rotary pump model; further rheology work is an identified research direction.">Non-Newtonian rheology</button>
+              <button class="skill applied" data-status="applied" data-name="High-Mach flow" data-detail="Contributed to high-Mach rocket-flow simulation as part of Monash High-Powered Rocketry's Dynamics team.">High-Mach flow</button>
+              <button class="skill interest" data-status="developing" data-name="Transient CFD" data-detail="Identified as a next modelling direction for more realistic pulsatile and mechanical-heart behaviour; not presented as a completed capability.">Transient CFD</button>
+              <button class="skill interest" data-status="developing" data-name="Low-Reynolds-number blood flow" data-detail="A stated research interest involving blood rheology and flow behaviour at low Reynolds numbers.">Low-Re blood flow</button>
+              <button class="skill applied" data-status="applied" data-name="CFD result interpretation" data-detail="Analysed simulation output for heart-pump and rocket projects, including recognising discrepancies with experimental results and model limitations.">Result interpretation</button>
+            </div>
+          </article>
+
+          <article class="tree-card">
+            <small>Core domain 02</small>
+            <h3>Multiphysics & Structural Simulation</h3>
+            <p class="summary">Connecting fluid behaviour with deformable structures and mechanical response.</p>
+            <div class="skill-list">
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Fluid–structure interaction" data-detail="Researched and conducted FSI simulations for a pulsatile heart-pump concept using ANSYS Workbench, successfully simulating small-deformation coupled systems.">Fluid–structure interaction</button>
+              <button class="skill applied" data-status="applied" data-name="Finite element analysis" data-detail="Listed in the CV with ANSYS Mechanical and Abaqus. The portfolio documents FEA challenges in the large-deformation heart-pump work.">Finite element analysis</button>
+              <button class="skill applied" data-status="applied" data-name="Hyperelastic materials" data-detail="Investigated hyperelastic material limitations while diagnosing convergence/solution difficulties in a membrane design requiring large elastic deformation.">Hyperelastic materials</button>
+              <button class="skill applied" data-status="applied" data-name="Coupled-domain modelling" data-detail="Designed the simulation method for a coupled fluid and structural heart-pump system; experience includes small-deformation coupling.">Coupled-domain modelling</button>
+              <button class="skill developing" data-status="developing" data-name="Large-deformation FSI" data-detail="A documented challenge rather than a demonstrated strength: the intended large membrane deformation could not be simulated reliably.">Large-deformation FSI</button>
+              <button class="skill developing" data-status="developing" data-name="User-defined functions" data-detail="Investigated UDF-based approaches for the FSI workflow; implementation complexity was a limiting factor.">User-defined functions</button>
+            </div>
+          </article>
+
+          <article class="tree-card">
+            <small>Core domain 03</small>
+            <h3>Numerical Modelling & Scientific Computing</h3>
+            <p class="summary">Turning governing behaviour into computational methods and assessing numerical outcomes.</p>
+            <div class="skill-list">
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Adaptive spatial solver" data-detail="Implemented an adaptive spatial solver for the viscoelastic liquid-bridge capstone project, reducing solve time by up to 40%.">Adaptive spatial solver</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="High-performance computing" data-detail="Prepared and ran simulations on Monash's supercomputer / MonARCH environment for research and rocket projects.">High-performance computing</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Six-degree-of-freedom simulation" data-detail="Maintained and added features to an in-house 6-DOF rocket flight simulator, including ballast calculation and slosh modelling.">6-DOF simulation</button>
+              <button class="skill applied" data-status="applied" data-name="Numerical verification awareness" data-detail="Identified discrepancies between CFD and experiment and recognised the need to refine assumptions and verify numerical approximations. A formal independent validation workflow is not claimed.">Verification awareness</button>
+              <button class="skill applied" data-status="applied" data-name="Model assumptions and limitations" data-detail="Documented limitations of steady moving-rotor CFD and investigated mesh, material and formulation causes of simulation failure.">Model assessment</button>
+              <button class="skill applied" data-status="applied" data-name="Simulation data analysis" data-detail="Analysed simulation and flight data to determine rocket performance and contributed analysis for engineering reports.">Simulation data analysis</button>
+              <button class="skill interest" data-status="developing" data-name="Numerical approximation methods" data-detail="An active learning and research direction connected to CFD verification, solver development and understanding numerical error.">Numerical methods</button>
+            </div>
+          </article>
+
+          <article class="tree-card">
+            <small>Core domain 04</small>
+            <h3>Scientific Software & Automation</h3>
+            <p class="summary">Using code to build repeatable engineering tools and reduce manual simulation work.</p>
+            <div class="skill-list">
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Python programming" data-detail="Self-taught through the high-powered rocketry simulation project and used in computational engineering work.">Python</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Cython" data-detail="Listed in the CV as a programming language/tool. The portfolio does not yet describe a specific Cython project.">Cython</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="HTML, CSS and JavaScript" data-detail="Listed in the CV and used to build this portfolio website.">HTML / CSS / JavaScript</button>
+              <button class="skill applied" data-status="applied" data-name="Bash and command-line workflows" data-detail="Bash is listed in the CV; HPC simulation experience also implies command-line workflow exposure.">Bash</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Git and GitHub" data-detail="GitHub is listed in the CV and used to host engineering and portfolio projects.">Git / GitHub</button>
+              <button class="skill developing" data-status="developing" data-name="Simulation automation" data-detail="Being developed through AutoFluent: configuration-driven setup, execution and repeatable Fluent workflows across local, mock and HPC contexts.">Simulation automation</button>
+              <button class="skill developing" data-status="developing" data-name="Software architecture" data-detail="AutoFluent is described as a modular reusable framework. This is a developing software-engineering capability, not a claim of production-scale deployment.">Modular architecture</button>
+            </div>
+          </article>
+
+          <article class="tree-card">
+            <small>Supporting domain 05</small>
+            <h3>Mechanical Design & Engineering Tools</h3>
+            <p class="summary">CAD and engineering software that support the design-to-simulation workflow.</p>
+            <div class="skill-list">
+              <button class="skill applied" data-status="applied" data-name="SolidWorks" data-detail="SolidWorks Design Associate certification is listed in the CV.">SolidWorks</button>
+              <button class="skill applied" data-status="applied" data-name="AutoCAD" data-detail="AutoCAD is listed in the CV as a software skill.">AutoCAD</button>
+              <button class="skill applied" data-status="applied" data-name="ANSYS Fluent" data-detail="Used for CFD meshing and solution work in heart-pump and rocket-flow projects.">ANSYS Fluent</button>
+              <button class="skill applied" data-status="applied" data-name="ANSYS Workbench / Mechanical" data-detail="Workbench was used for FSI; ANSYS Mechanical is listed in the CV for FEA.">ANSYS Workbench / Mechanical</button>
+              <button class="skill applied" data-status="applied" data-name="Abaqus" data-detail="Listed in the CV under FEA software. No specific Abaqus project is detailed in the portfolio.">Abaqus</button>
+            </div>
+          </article>
+
+          <article class="tree-card">
+            <small>Supporting domain 06</small>
+            <h3>Research & Engineering Communication</h3>
+            <p class="summary">Framing engineering questions, reviewing evidence and communicating technical outcomes.</p>
+            <div class="skill-list">
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Technical research" data-detail="Compiled research and contributed to the capstone article on hydrodynamic interactions in viscoelastic liquid bridges.">Technical research</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Technical reporting" data-detail="Contributed to competition reports and design-report submissions for Monash High-Powered Rocketry and Heart Hack.">Technical reporting</button>
+              <button class="skill applied" data-status="applied" data-name="Experimental comparison" data-detail="Compared simulation outputs with experimental results in the heart-pump project and identified significant discrepancies requiring further investigation.">Experimental comparison</button>
+              <button class="skill applied" data-status="applied" data-name="Problem diagnosis" data-detail="Investigated mesh settings, hyperelastic material limitations and modelling approaches when the large-deformation FSI model did not solve reliably.">Problem diagnosis</button>
+              <button class="skill applied" data-status="applied" data-name="Cross-disciplinary modelling" data-detail="Worked across mechanical engineering, biomedical device concepts, fluid mechanics and structural simulation.">Cross-disciplinary modelling</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="skill-detail" id="skill-detail" aria-live="polite">
+          <strong>Select a skill in the tree</strong>
+          <p>Its evidence and classification will appear here. The labels describe evidence in the portfolio and CV, not a formal proficiency test.</p>
+        </div>
+
+        <div class="crosslinks">
+          <h3>How the branches connect</h3>
+          <p><strong>Fluid mechanics + numerical methods</strong> → CFD solvers, turbulence modelling, rheology and result interpretation.</p>
+          <p><strong>CFD + FEA + material behaviour</strong> → fluid–structure interaction and multiphysics modelling.</p>
+          <p><strong>Python + numerical modelling + HPC</strong> → faster, repeatable simulation workflows and solver development.</p>
+          <p><strong>CAD + CFD + FEA</strong> → a design-to-analysis workflow for mechanical and biomedical systems.</p>
+          <p><strong>Research + verification awareness + data analysis</strong> → more defensible engineering conclusions.</p>
+        </div>
+      </section>
+
+      <section class="skills-section">
+        <p class="eyebrow">02 / CORE SKILLS</p>
+        <h2>What I would lead with</h2>
+        <p class="section-desc">These are the strongest organising themes for a simulation-engineering profile. They describe the intersection of your documented projects rather than a generic list of software keywords.</p>
+        <div class="evidence-grid">
+          <article class="evidence"><span>CORE 01</span><h3>Computational fluid dynamics</h3><p>Hands-on CFD setup, meshing, flow modelling and interpretation across heart-pump and high-Mach rocket applications.</p></article>
+          <article class="evidence"><span>CORE 02</span><h3>Multiphysics simulation</h3><p>FSI method design and small-deformation coupled simulation, supported by FEA and material-model exposure.</p></article>
+          <article class="evidence"><span>CORE 03</span><h3>Numerical modelling</h3><p>Adaptive solver implementation, 6-DOF system simulation, HPC execution and awareness of numerical limitations.</p></article>
+          <article class="evidence"><span>CORE 04</span><h3>Scientific programming</h3><p>Python-led computational work, programming tools and early-stage reusable simulation automation through AutoFluent.</p></article>
+          <article class="evidence"><span>SUPPORT 01</span><h3>Mechanical engineering tools</h3><p>SolidWorks, AutoCAD, ANSYS Fluent, ANSYS Mechanical / Workbench and Abaqus.</p></article>
+          <article class="evidence"><span>SUPPORT 02</span><h3>Research and analysis</h3><p>Research synthesis, technical reporting, simulation-data analysis and diagnosis of modelling issues.</p></article>
+        </div>
+      </section>
+
+      <section class="skills-section">
+        <p class="eyebrow">03 / EVIDENCE BASE</p>
+        <h2>Where these skills come from</h2>
+        <div class="evidence-grid">
+          <article class="evidence"><span>PROJECT</span><h3>Monash Heart Hack · 2024–2025</h3><p>Rotary heart-pump CFD, power-law blood model, k-ω SST, rotating-region meshing, FSI method design and coupled small-deformation simulation.</p></article>
+          <article class="evidence"><span>PROJECT</span><h3>Monash High-Powered Rocketry · 2018–2023</h3><p>High-Mach CFD, Python, Fluent meshing and solution, 6-DOF flight simulation, slosh modelling, HPC and flight-data analysis.</p></article>
+          <article class="evidence"><span>RESEARCH</span><h3>Viscoelastic liquid-bridge capstone · 2025</h3><p>Hydrodynamic interaction research, supercomputer simulation and adaptive spatial solver implementation with up to 40% reduction in solve time.</p></article>
+          <article class="evidence"><span>SOFTWARE</span><h3>AutoFluent</h3><p>Modular Python framework in development for configuration-driven Fluent workflows and repeatable simulation execution.</p></article>
+          <article class="evidence"><span>QUALIFICATION</span><h3>SolidWorks Design Associate</h3><p>Formal certification in SolidWorks design, alongside CAD and engineering software listed in the CV.</p></article>
+          <article class="evidence"><span>EDUCATION</span><h3>Monash University</h3><p>Bachelor of Mechanical Engineering (Honours) and Bachelor of Biomedical Science, as listed in the CV.</p></article>
+        </div>
+        <div class="skill-note"><strong>Accuracy note:</strong> This map separates documented project experience from tools merely listed in the CV and topics described as future interests. In particular, large-deformation FSI, formal CFD verification/validation, transient heart-pump CFD and production-grade software architecture should be treated as development areas until supported by further completed work. LinkedIn was not independently readable during this review.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Sailosi Madanawa</p>
+    <div class="footer-links">
+      <a href="index.html">Portfolio</a>
+      <a href="cv.html">CV</a>
+      <a href="https://www.linkedin.com/in/sailosimadanawa/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/lehmoans" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    const detail = document.getElementById('skill-detail');
+    document.querySelectorAll('.skill').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.skill.active').forEach(el => el.classList.remove('active'));
+        button.classList.add('active');
+        detail.innerHTML = '<strong>' + button.dataset.name + '</strong><p>' + button.dataset.detail + '</p>';
+      });
+    });
+    document.querySelectorAll('.filter-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
+        document.querySelectorAll('.skill').forEach(skill => {
+          const keep = filter === 'all' || skill.dataset.status === filter || (filter === 'developing' && skill.dataset.status === 'developing');
+          skill.classList.toggle('filtered-out', !keep);
+        });
+        document.querySelectorAll('.tree-card').forEach(card => {
+          const visible = [...card.querySelectorAll('.skill')].some(skill => !skill.classList.contains('filtered-out'));
+          card.classList.toggle('filtered-out', !visible);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
