@@ -180,6 +180,25 @@
     @media(max-width:1000px) { .tree-root,.tree-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .tree-root:after { left:50%; right:auto; } }
     @media(max-width:800px) { .tree-grid { gap:30px 14px; } .tree-card:before { top:-29px; } .evidence-grid { grid-template-columns:1fr 1fr; } .skill-detail .detail-columns { grid-template-columns:1fr; gap:12px; } }
     @media(max-width:560px) { .tree-root,.tree-grid { grid-template-columns:1fr; } .tree-root:after { display:none; } .tree-card:before { top:-30px; } .evidence-grid { grid-template-columns:1fr; } .skills-hero { padding-top:75px; } }
+    .skill-network { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; align-items:start; margin:34px auto 0; }
+    .skill-branch { min-width:0; padding:16px; border:1px solid var(--line); background:linear-gradient(180deg,rgba(159,232,112,.035),var(--surface) 150px); }
+    .skill-network button { font:inherit; color:var(--text); cursor:pointer; transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease; }
+    .skill-network .parent-node { width:100%; min-height:58px; padding:14px; border:1px solid var(--accent); background:#18231d; text-align:center; }
+    .skill-network .parent-node strong { font-size:18px; }
+    .skill-network .branch-node,.skill-network .skill { display:block; width:100%; min-height:42px; margin:0; padding:10px 12px; text-align:left; border:1px solid #53616a; background:#151d20; font-size:12px; }
+    .skill-network .skill { border-color:var(--line); background:#0c1115; color:#d5dde4; }
+    .skill-network .skill.applied { border-left:2px solid #83b9e8; }
+    .skill-network .skill.developing { border-left:2px solid #d7b85d; }
+    .skill-network .skill.demonstrated { border-left:2px solid var(--accent); }
+    .network-children { position:relative; display:flex; flex-direction:column; gap:9px; margin:10px 0 0 12px; padding:0 0 0 15px; border-left:1px solid rgba(159,232,112,.38); }
+    .network-children > button,.network-group > button { position:relative; }
+    .network-children > button:before,.network-group > button:before { content:""; position:absolute; width:15px; height:1px; left:-16px; top:50%; background:rgba(159,232,112,.45); }
+    .network-group { display:flex; flex-direction:column; gap:8px; }
+    .network-group > .network-children { margin-top:0; }
+    .skill-network button:hover,.skill-network button.active { border-color:var(--accent); color:var(--accent); background:rgba(159,232,112,.08); box-shadow:0 0 14px rgba(159,232,112,.1); }
+    .skill-network .filtered-out { display:none !important; }
+    @media(max-width:1050px) { .skill-network { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:650px) { .skill-network { grid-template-columns:1fr; } .skill-branch { padding:14px; } }
   </style>
 </head>
 <body>
@@ -223,11 +242,6 @@
           <span><i class="dot interest"></i> Research interest</span>
         </div>
         <div class="graph-toolbar">
-          <div class="view-switch" role="group" aria-label="Skill visualisation">
-            <button class="view-btn active" data-view="rings" aria-pressed="true">◎ Concentric rings</button>
-            <button class="view-btn" data-view="tree" aria-pressed="false">⌘ Skill tree</button>
-            <button class="view-btn" data-view="bars" aria-pressed="false">▤ Bars</button>
-          </div>
           <input class="graph-search" id="skill-search" type="search" placeholder="Search skills or projects…" aria-label="Search skills or projects">
           <div class="filter-row" role="group" aria-label="Filter skills">
             <button class="filter-btn" data-filter="all" aria-pressed="true">All</button>
@@ -237,105 +251,59 @@
           </div>
         </div>
 
-        <div class="orbit-map rings-view" aria-label="Interactive concentric skill rings grouped by four core skills">
-          <div class="orbit-rings" aria-hidden="true"></div>
-          <div class="tree-root">
-            <button class="parent-node core-node" data-name="Simulation" data-detail="Numerical simulation of fluid and structural behaviour, including CFD, FEA, fluid–structure interaction and simulation automation." data-software="ANSYS Fluent; ANSYS Mechanical; ANSYS Workbench; Abaqus; SpaceClaim" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Membrane Heart Pump</a>; <a href='https://lehmoans.github.io/#rotary-heart-pump'>Rotary Heart Pump</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR Rocketry Design Analysis</a>; <a href='https://lehmoans.github.io/autofluent.html'>AutoFluent</a>">
-              <small>Core skill 01</small><strong>Simulation</strong><p>CFD, FEA &amp; coupled analysis</p>
-            </button>
-            <button class="parent-node core-node" data-name="Modelling" data-detail="Developing mathematical and computational representations of dynamic systems and interacting physical phenomena." data-software="Python; Cython; numerical modelling tools" data-projects="<a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR / SATURN 6DOF model</a>; <a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation article</a>">
-              <small>Core skill 02</small><strong>Modelling</strong><p>Dynamic systems &amp; multiphysics</p>
-            </button>
-            <button class="parent-node core-node" data-name="HPC" data-detail="High-performance computing workflows for running and managing computational research and simulation workloads." data-software="MonARCH HPC; Bash; Python" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation research</a>">
-              <small>Core skill 03</small><strong>HPC</strong><p>Simulation workflow orchestration</p>
-            </button>
-            <button class="parent-node core-node" data-name="Coding" data-detail="Programming languages and version-control tools used to build, maintain and share computational engineering work." data-software="Python; Cython; MATLAB; Bash; Git; GitHub" data-projects="<a href='https://github.com/lehmoans'>GitHub profile</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations / AutoFluent</a>">
-              <small>Core skill 04</small><strong>Coding</strong><p>Languages &amp; version control</p>
-            </button>
-          </div>
-
-          <div class="tree-grid">
-            <article class="tree-card">
-              <small>Core skill 01</small>
-              <button class="branch-node" data-group="simulation" data-name="Simulation" data-detail="Simulation skills grouped into finite element analysis, computational fluid dynamics, coupled simulation and automation." data-software="ANSYS Mechanical; Abaqus; ANSYS Fluent; SpaceClaim; ANSYS Workbench" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Membrane Heart Pump</a>; <a href='https://lehmoans.github.io/#rotary-heart-pump'>Rotary Heart Pump</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR Rocketry</a>"><strong>Simulation</strong></button>
-              <p class="summary">FEA, CFD, coupled analysis and automation.</p>
-              <div class="skill-list">
-                <div class="skill-group">
-                  <div class="skill-group-title">FEA</div>
-                  <button class="skill applied" data-status="applied" data-name="Hyper-elastic deformation" data-detail="Hyper-elastic membrane deformation investigated as part of the pulsatile membrane heart-pump work. Large deformation remained a modelling challenge." data-software="ANSYS Mechanical" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Membrane Heart Pump</a>">Hyper-elastic deformation</button>
-                  <button class="skill applied" data-status="applied" data-name="Structural deformation" data-detail="Structural deformation analysis associated with the pulsatile membrane heart-pump project." data-software="ANSYS Mechanical; Abaqus" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Membrane Heart Pump</a>">Structural deformation</button>
-                </div>
-                <div class="skill-group">
-                  <div class="skill-group-title">CFD</div>
-                  <div class="skill-nested">
-                    <div class="skill-group-title">Subsonic → Viscid</div>
-                    <button class="skill demonstrated" data-status="demonstrated" data-name="Steady-state subsonic CFD" data-detail="Steady-state viscous subsonic CFD applied to the rotary heart-pump flow analysis." data-software="ANSYS Fluent; SpaceClaim" data-projects="<a href='https://lehmoans.github.io/#rotary-heart-pump'>Rotary Heart Pump</a>">Steady state — Rotary Heart Pump</button>
-                    <button class="skill developing" data-status="developing" data-name="Transient-state CFD" data-detail="Transient CFD identified for the pulsatile membrane heart-pump project. Treat this as a developing area unless completed transient results are available." data-software="ANSYS Fluent; SpaceClaim" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Membrane Heart Pump</a>">Transient state — Pulsatile Membrane Heart Pump</button>
-                  </div>
-                  <div class="skill-nested">
-                    <div class="skill-group-title">Supersonic</div>
-                    <button class="skill demonstrated" data-status="demonstrated" data-name="Supersonic CFD" data-detail="Supersonic / high-Mach flow analysis undertaken for the high-powered rocketry design work." data-software="ANSYS Fluent; SpaceClaim" data-projects="<a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR Rocketry Design Analysis</a>">Supersonic — MHPR Rocketry</button>
-                  </div>
-                </div>
-                <div class="skill-group">
-                  <div class="skill-group-title">Coupled → FSI</div>
-                  <button class="skill demonstrated" data-status="demonstrated" data-name="Fluid–structure interaction" data-detail="Coupled fluid and structural simulation work for the pulsatile membrane heart-pump concept. Small-deformation coupled simulations were completed; large-deformation behaviour remained unresolved." data-software="ANSYS Workbench (Fluent + Mechanical)" data-projects="<a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Membrane Heart Pump</a>">Fluid–structure interaction</button>
-                </div>
-                <div class="skill-group">
-                  <div class="skill-group-title">Automation</div>
-                  <button class="skill developing" data-status="developing" data-name="AutoFluent" data-detail="Configuration-driven automation framework for organising and executing ANSYS Fluent workflows; currently in development." data-software="Python; AutoFluent" data-projects="<a href='https://lehmoans.github.io/autofluent.html'>AutoFluent</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations repository</a>">AutoFluent</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="tree-card">
-              <small>Core skill 02</small>
-              <button class="branch-node" data-group="modelling" data-name="Modelling" data-detail="Mathematical and computational modelling of dynamic systems and multiphysics phenomena." data-software="Python; Cython" data-projects="<a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR / SATURN</a>; <a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation article</a>"><strong>Modelling</strong></button>
-              <p class="summary">Dynamic systems and multiphysics models.</p>
-              <div class="skill-list">
-                <div class="skill-group">
-                  <div class="skill-group-title">Dynamic Systems Modelling</div>
-                  <button class="skill demonstrated" data-status="demonstrated" data-name="6DOF rocket trajectory modelling" data-detail="Six-degree-of-freedom rocket trajectory modelling associated with the SATURN flight simulator and Monash High-Powered Rocketry." data-software="Python; Cython" data-projects="<a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR — SATURN</a>">6DOF Rocket Trajectory Modelling (SATURN)</button>
-                </div>
-                <div class="skill-group">
-                  <div class="skill-group-title">Multiphysics Modelling</div>
-                  <button class="skill demonstrated" data-status="demonstrated" data-name="Droplet formation in viscoelastic polymer solutions" data-detail="Modelling droplet formation in viscoelastic polymer solutions as part of the liquid-bridge research project." data-software="Computational modelling; HPC research workflow" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Research article</a>">Droplet formation in viscoelastic polymer solutions</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="tree-card">
-              <small>Core skill 03</small>
-              <button class="branch-node" data-group="hpc" data-name="HPC" data-detail="Automation and operational workflows for high-performance computing jobs." data-software="MonARCH HPC; Bash; Python" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation research</a>"><strong>HPC</strong></button>
-              <p class="summary">Managing and automating computational workloads.</p>
-              <div class="skill-list">
-                <div class="skill-group">
-                  <button class="skill applied" data-status="applied" data-name="Batch orchestration" data-detail="Batch-job orchestration within the high-performance computing research workflow." data-software="HPC batch environment; Bash" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation research</a>">Batch orchestration</button>
-                  <button class="skill applied" data-status="applied" data-name="Pre- and post-processing automation" data-detail="Automation of preparation and processing tasks around computational simulation runs." data-software="Python; Bash; HPC environment" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation research</a>">Pre- and post-processing automation</button>
-                  <button class="skill applied" data-status="applied" data-name="Error logging and debugging" data-detail="Error logging and debugging as part of managing computational research runs." data-software="HPC environment; scripting tools" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>Viscoelastic droplet-formation research</a>">Error logging and debugging</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="tree-card">
-              <small>Core skill 04</small>
-              <button class="branch-node" data-group="coding" data-name="Coding" data-detail="Programming languages and version control used in engineering computation." data-software="Python; Cython; MATLAB; Bash; Git; GitHub" data-projects="<a href='https://github.com/lehmoans'>GitHub profile</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations</a>"><strong>Coding</strong></button>
-              <p class="summary">Languages and version control.</p>
-              <div class="skill-list">
-                <div class="skill-group">
-                  <div class="skill-group-title">Languages</div>
-                  <button class="skill demonstrated" data-status="demonstrated" data-name="Python" data-detail="Used across engineering modelling, rocketry simulation, research computation and automation projects." data-software="Python" data-projects="<a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR Rocketry</a>; <a href='https://github.com/lehmoans/manasimulations'>AutoFluent</a>">Python</button>
-                  <button class="skill applied" data-status="applied" data-name="Cython" data-detail="Cython listed among the programming tools used for computational modelling." data-software="Cython" data-projects="<a href='https://lehmoans.github.io/#high-powered-rocketry'>MHPR / SATURN modelling</a>">Cython</button>
-                  <button class="skill developing" data-status="developing" data-name="MATLAB" data-detail="Included as a language in the supplied skills list; a specific project or level of use has not yet been documented." data-software="MATLAB" data-projects="No project link supplied">MATLAB</button>
-                  <button class="skill applied" data-status="applied" data-name="Bash" data-detail="Shell scripting and command-line tooling used in computational and HPC workflows." data-software="Bash; Linux shell" data-projects="<a href='https://drive.google.com/file/d/11BWTjmAKLXRatYARYOgmUB2nJWQ4ey2-/view' target='_blank' rel='noopener'>HPC research workflow</a>">Bash</button>
-                </div>
-                <div class="skill-group">
-                  <div class="skill-group-title">Version Control</div>
-                  <button class="skill demonstrated" data-status="demonstrated" data-name="Git and GitHub" data-detail="Version control and project hosting through Git and GitHub." data-software="Git; GitHub" data-projects="<a href='https://github.com/lehmoans'>GitHub profile</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations</a>">Git / GitHub</button>
-                </div>
-              </div>
-            </article>
-          </div>
+        <div class="skill-network" aria-label="Connected hierarchy of four core skills and their subskills">
+          <section class="skill-branch">
+            <button class="parent-node core-node" data-name="Simulation"><strong>Simulation</strong></button>
+            <div class="network-children">
+              <div class="network-group"><button class="branch-node" data-name="FEA"><strong>FEA</strong></button><div class="network-children">
+                <button class="skill applied" data-status="applied" data-name="Hyper-elastic deformation">Hyper-elastic deformation</button>
+                <button class="skill applied" data-status="applied" data-name="Structural deformation">Structural deformation</button>
+              </div></div>
+              <div class="network-group"><button class="branch-node" data-name="CFD"><strong>CFD</strong></button><div class="network-children">
+                <div class="network-group"><button class="branch-node" data-name="Subsonic"><strong>Subsonic</strong></button><div class="network-children">
+                  <div class="network-group"><button class="branch-node" data-name="Viscid"><strong>Viscid</strong></button><div class="network-children">
+                    <button class="skill demonstrated" data-status="demonstrated" data-name="Steady State">Steady State</button>
+                    <button class="skill developing" data-status="developing" data-name="Transient State">Transient State</button>
+                  </div></div>
+                </div></div>
+                <div class="network-group"><button class="branch-node" data-name="Supersonic"><strong>Supersonic</strong></button></div>
+              </div></div>
+              <div class="network-group"><button class="branch-node" data-name="Coupled"><strong>Coupled</strong></button><div class="network-children">
+                <button class="skill demonstrated" data-status="demonstrated" data-name="FSI">FSI</button>
+              </div></div>
+              <div class="network-group"><button class="branch-node" data-name="Automation"><strong>Automation</strong></button></div>
+            </div>
+          </section>
+          <section class="skill-branch">
+            <button class="parent-node core-node" data-name="Modelling"><strong>Modelling</strong></button>
+            <div class="network-children">
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Dynamic Systems Modelling">Dynamic Systems Modelling</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Multiphysics Modelling">Multiphysics Modelling</button>
+            </div>
+          </section>
+          <section class="skill-branch">
+            <button class="parent-node core-node" data-name="HPC"><strong>HPC</strong></button>
+            <div class="network-children">
+              <button class="skill applied" data-status="applied" data-name="Batch orchestration">Batch orchestration</button>
+              <button class="skill applied" data-status="applied" data-name="Pre- and post-processing automation">Pre- and post-processing automation</button>
+              <button class="skill applied" data-status="applied" data-name="Error Logging and Debug">Error Logging and Debug</button>
+            </div>
+          </section>
+          <section class="skill-branch">
+            <button class="parent-node core-node" data-name="Coding"><strong>Coding</strong></button>
+            <div class="network-children">
+              <div class="network-group"><button class="branch-node" data-name="Languages"><strong>Languages</strong></button><div class="network-children">
+                <button class="skill demonstrated" data-status="demonstrated" data-name="Python">Python</button>
+                <button class="skill applied" data-status="applied" data-name="Cython">Cython</button>
+                <button class="skill developing" data-status="developing" data-name="Matlab">Matlab</button>
+                <button class="skill applied" data-status="applied" data-name="Bash">Bash</button>
+              </div></div>
+              <div class="network-group"><button class="branch-node" data-name="Version Control"><strong>Version Control</strong></button><div class="network-children">
+                <button class="skill demonstrated" data-status="demonstrated" data-name="Git">Git</button>
+                <button class="skill demonstrated" data-status="demonstrated" data-name="Github">Github</button>
+              </div></div>
+            </div>
+          </section>
         </div>
 
         <div class="crosslinks">
@@ -418,26 +386,15 @@
         '<div><div class="detail-label">Projects & evidence</div><div class="detail-links">' + projects + '</div></div></div>';
     }
     nodes.forEach(node => node.addEventListener('click', () => selectNode(node)));
-    const graph = document.querySelector('.orbit-map');
-    document.querySelectorAll('.view-btn').forEach(button => button.addEventListener('click', () => {
-      const view = button.dataset.view;
-      graph.classList.remove('graph-view','tree-view','bars-view','rings-view');
-      graph.classList.add(view === 'rings' ? 'rings-view' : view === 'graph' ? 'graph-view' : view === 'tree' ? 'tree-view' : 'bars-view');
-      document.querySelectorAll('.view-btn').forEach(item => {
-        const active = item === button;
-        item.classList.toggle('active',active);
-        item.setAttribute('aria-pressed',String(active));
-      });
-    }));
     document.getElementById('skill-search').addEventListener('input', event => {
       const query = event.target.value.trim().toLowerCase();
-      document.querySelectorAll('.skill').forEach(skill => {
+      document.querySelectorAll('.skill, .branch-node, .parent-node').forEach(skill => {
         const haystack = [skill.textContent,skill.dataset.name,skill.dataset.detail,skill.dataset.projects].join(' ').toLowerCase();
         skill.classList.toggle('filtered-out',!!query && !haystack.includes(query));
       });
-      document.querySelectorAll('.tree-card').forEach(card => {
-        const hasMatch = [...card.querySelectorAll('.skill')].some(skill => !skill.classList.contains('filtered-out'));
-        card.classList.toggle('filtered-out',!!query && !hasMatch);
+      document.querySelectorAll('.skill-branch').forEach(branch => {
+        const hasMatch = [...branch.querySelectorAll('.skill, .branch-node')].some(skill => !skill.classList.contains('filtered-out'));
+        branch.classList.toggle('filtered-out',!!query && !hasMatch);
       });
     });
     document.querySelectorAll('.filter-btn').forEach(button => {
@@ -448,9 +405,9 @@
           const keep = filter === 'all' || skill.dataset.status === filter;
           skill.classList.toggle('filtered-out', !keep);
         });
-        document.querySelectorAll('.tree-card').forEach(card => {
-          const visible = [...card.querySelectorAll('.skill')].some(skill => !skill.classList.contains('filtered-out'));
-          card.classList.toggle('filtered-out', !visible);
+        document.querySelectorAll('.skill-branch').forEach(branch => {
+          const visible = [...branch.querySelectorAll('.skill')].some(skill => !skill.classList.contains('filtered-out'));
+          branch.classList.toggle('filtered-out', !visible);
         });
       });
     });
