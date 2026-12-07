@@ -217,7 +217,7 @@
         </div>
         <div class="graph-toolbar">
           <div class="view-switch" role="group" aria-label="Skill visualisation">
-            <button class="view-btn active" data-view="graph" aria-pressed="true">◎ Graph</button>
+            <button class="view-btn active" data-view="rings" aria-pressed="true">◎ Concentric rings</button>
             <button class="view-btn" data-view="tree" aria-pressed="false">⌘ Skill tree</button>
             <button class="view-btn" data-view="bars" aria-pressed="false">▤ Bars</button>
           </div>
@@ -230,7 +230,7 @@
           </div>
         </div>
 
-        <div class="orbit-map graph-view" aria-label="Interactive skill graph grouped by discipline">
+        <div class="orbit-map rings-view" aria-label="Interactive concentric skill rings grouped by discipline">
           <div class="orbit-rings" aria-hidden="true"></div>
           <div class="tree-root">
             <button class="parent-node core-node" data-name="Simulation" data-detail="Computationally representing physical systems, solving governing equations and interpreting engineering behaviour." data-software="ANSYS Fluent; ANSYS Workbench / Mechanical; Python; MonARCH HPC" data-projects="<a href='https://lehmoans.github.io/#rotary-heart-pump'>Rotary Heart Pump CFD</a>; <a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Heart Pump FSI</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>High-Powered Rocketry</a>; <a href='https://lehmoans.github.io/#research'>Viscoelastic Liquid-Bridge Capstone</a>">
@@ -390,8 +390,8 @@
     const graph = document.querySelector('.orbit-map');
     document.querySelectorAll('.view-btn').forEach(button => button.addEventListener('click', () => {
       const view = button.dataset.view;
-      graph.classList.remove('graph-view','tree-view','bars-view');
-      graph.classList.add(view === 'graph' ? 'graph-view' : view === 'tree' ? 'tree-view' : 'bars-view');
+      graph.classList.remove('graph-view','tree-view','bars-view','rings-view');
+      graph.classList.add(view === 'rings' ? 'rings-view' : view === 'graph' ? 'graph-view' : view === 'tree' ? 'tree-view' : 'bars-view');
       document.querySelectorAll('.view-btn').forEach(item => {
         const active = item === button;
         item.classList.toggle('active',active);
