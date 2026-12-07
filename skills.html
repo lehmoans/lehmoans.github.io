@@ -79,6 +79,44 @@
     .filter-btn[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); background:rgba(159,232,112,.06); }
     .tree-card.filtered-out { opacity:.18; }
     .skill.filtered-out { opacity:.12; }
+
+    /* Concentric, radial skill-map layout */
+    .orbit-map { position:relative; max-width:1120px; min-height:1120px; margin:42px auto 0; display:flex; align-items:center; justify-content:center; isolation:isolate; }
+    .orbit-rings { position:absolute; inset:3%; z-index:-1; border-radius:50%; pointer-events:none; background:repeating-radial-gradient(circle at center, transparent 0, transparent 105px, rgba(159,232,112,.19) 106px, transparent 107px); border:1px solid rgba(159,232,112,.12); box-shadow:inset 0 0 0 1px rgba(159,232,112,.04),0 0 80px rgba(159,232,112,.035); }
+    .orbit-rings:before,.orbit-rings:after { content:""; position:absolute; border:1px solid rgba(159,232,112,.12); border-radius:50%; inset:12%; }
+    .orbit-rings:after { inset:25%; border-color:rgba(159,232,112,.18); }
+    .orbit-map:before,.orbit-map:after { content:""; position:absolute; z-index:-1; background:rgba(159,232,112,.13); }
+    .orbit-map:before { width:1px; height:88%; left:50%; top:6%; }
+    .orbit-map:after { height:1px; width:88%; top:50%; left:6%; }
+    .orbit-map .tree-root { position:absolute; z-index:3; top:50%; left:50%; transform:translate(-50%,-50%); width:300px; display:grid; grid-template-columns:1fr; gap:10px; margin:0; padding:16px; border:1px solid rgba(159,232,112,.48); border-radius:50%; background:radial-gradient(circle,#18231d 0%,#101719 72%); box-shadow:0 0 0 10px rgba(12,17,21,.82),0 0 42px rgba(159,232,112,.18); }
+    .orbit-map .tree-root:after { display:none; }
+    .orbit-map .parent-node { padding:11px 14px; border-radius:3px; }
+    .orbit-map .parent-node strong { font-size:17px; }
+    .orbit-map .parent-node p { margin-top:2px; }
+    .orbit-map .tree-grid { position:relative; z-index:1; width:100%; min-height:1120px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:190px 240px; padding:35px 25px; align-items:center; }
+    .orbit-map .tree-card { min-height:360px; border-radius:4px; background:linear-gradient(145deg,rgba(25,37,31,.96),rgba(13,19,22,.96)); box-shadow:0 12px 35px rgba(0,0,0,.25); }
+    .orbit-map .tree-card:nth-child(1) { transform:translate(8px,12px); }
+    .orbit-map .tree-card:nth-child(2) { transform:translate(-8px,12px); }
+    .orbit-map .tree-card:nth-child(3) { transform:translate(8px,-12px); }
+    .orbit-map .tree-card:nth-child(4) { transform:translate(-8px,-12px); }
+    .orbit-map .tree-card:before { display:none; }
+    .orbit-map .skill-list { padding-left:14px; }
+    .orbit-map .skill-list:before { background:linear-gradient(rgba(159,232,112,.65),rgba(159,232,112,.08)); }
+    .orbit-map .skill:before { background:rgba(159,232,112,.5); }
+    .orbit-map .tree-card small { color:var(--accent); }
+    @media(max-width:900px) {
+      .orbit-map { min-height:0; display:block; padding:0; }
+      .orbit-rings { inset:0; border-radius:24px; background:repeating-radial-gradient(circle at center,transparent 0,transparent 75px,rgba(159,232,112,.12) 76px,transparent 77px); }
+      .orbit-map:before,.orbit-map:after { display:none; }
+      .orbit-map .tree-root { position:relative; top:auto; left:auto; transform:none; width:min(100%,360px); margin:0 auto 38px; border-radius:14px; }
+      .orbit-map .tree-grid { min-height:0; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto; gap:16px; padding:0; }
+      .orbit-map .tree-card { min-height:0; transform:none !important; }
+    }
+    @media(max-width:600px) {
+      .orbit-map .tree-grid { grid-template-columns:1fr; }
+      .orbit-map .tree-card { padding:16px; }
+    }
+
     @media(max-width:1000px) { .tree-root,.tree-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .tree-root:after { left:50%; right:auto; } }
     @media(max-width:800px) { .tree-grid { gap:30px 14px; } .tree-card:before { top:-29px; } .evidence-grid { grid-template-columns:1fr 1fr; } .skill-detail .detail-columns { grid-template-columns:1fr; gap:12px; } }
     @media(max-width:560px) { .tree-root,.tree-grid { grid-template-columns:1fr; } .tree-root:after { display:none; } .tree-card:before { top:-30px; } .evidence-grid { grid-template-columns:1fr; } .skills-hero { padding-top:75px; } }
@@ -131,17 +169,17 @@
           <button class="filter-btn" data-filter="developing" aria-pressed="false">Developing / interests</button>
         </div>
 
-        <div class="tree-root">
-          <button class="parent-node core-node" data-name="Simulation" data-detail="Computationally representing physical systems, solving governing equations and interpreting engineering behaviour." data-software="ANSYS Fluent; ANSYS Workbench / Mechanical; Python; MonARCH HPC" data-projects="<a href='https://lehmoans.github.io/#rotary-heart-pump'>Rotary Heart Pump CFD</a>; <a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Heart Pump FSI</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>High-Powered Rocketry</a>; <a href='https://lehmoans.github.io/#research'>Viscoelastic Liquid-Bridge Capstone</a>">
-            <small>Core skill group 01</small><strong>Simulation</strong><p>CFD · FEA · Coupled systems</p>
-          </button>
-          <button class="parent-node core-node" data-name="Coding" data-detail="Building computational tools, engineering models, analysis scripts and repeatable simulation workflows." data-software="Python; Cython; Bash; Git / GitHub; HTML / CSS / JavaScript; MATLAB (needs project confirmation)" data-projects="<a href='https://github.com/lehmoans/plant_model'>Pipe Flow &amp; Plant Water-Transport Models</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations / AutoFluent</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>High-Powered Rocketry</a>; <a href='https://github.com/lehmoans/lehmoans.github.io'>Portfolio website</a>">
-            <small>Core skill group 02</small><strong>Coding</strong><p>Python · MATLAB · Engineering software</p>
-          </button>
-        </div>
-        <div class="tree-trunk"></div>
-
-        <div class="tree-grid">
+        <div class="orbit-map" aria-label="Concentric skill map with core skills in the centre and branches radiating outwards">
+          <div class="orbit-rings" aria-hidden="true"></div>
+          <div class="tree-root">
+            <button class="parent-node core-node" data-name="Simulation" data-detail="Computationally representing physical systems, solving governing equations and interpreting engineering behaviour." data-software="ANSYS Fluent; ANSYS Workbench / Mechanical; Python; MonARCH HPC" data-projects="<a href='https://lehmoans.github.io/#rotary-heart-pump'>Rotary Heart Pump CFD</a>; <a href='https://lehmoans.github.io/#pulsatile-heart-pump'>Pulsatile Heart Pump FSI</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>High-Powered Rocketry</a>; <a href='https://lehmoans.github.io/#research'>Viscoelastic Liquid-Bridge Capstone</a>">
+              <small>Core skill 01</small><strong>Simulation</strong><p>Modelling physical systems</p>
+            </button>
+            <button class="parent-node core-node" data-name="Coding" data-detail="Building computational tools, engineering models, analysis scripts and repeatable simulation workflows." data-software="Python; Cython; Bash; Git / GitHub; HTML / CSS / JavaScript; MATLAB (needs project confirmation)" data-projects="<a href='https://github.com/lehmoans/plant_model'>Pipe Flow &amp; Plant Water-Transport Models</a>; <a href='https://github.com/lehmoans/manasimulations'>ManaSimulations / AutoFluent</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>High-Powered Rocketry</a>; <a href='https://github.com/lehmoans/lehmoans.github.io'>Portfolio website</a>">
+              <small>Core skill 02</small><strong>Coding</strong><p>Building computational tools</p>
+            </button>
+          </div>
+                  <div class="tree-grid">
           <article class="tree-card">
             <small>Simulation branch 01</small>
             <button class="branch-node" data-group="cfd" data-name="CFD" data-detail="Fluid-flow modelling, transport, pressure and velocity fields, and performance prediction." data-software="ANSYS Fluent; Fluent Meshing; k-ω SST; power-law blood model" data-projects="<a href='https://lehmoans.github.io/#rotary-heart-pump'>Rotary Heart Pump CFD</a>; <a href='https://lehmoans.github.io/#high-powered-rocketry'>High-Mach Rocket CFD</a>"><strong>CFD</strong></button>
@@ -205,6 +243,7 @@
               <button class="skill developing" data-status="developing" data-name="Modular software architecture" data-detail="AutoFluent is described as a modular reusable framework. This is a developing software-engineering capability, not a claim of production-scale deployment." data-software="Python; configuration files; modular package structure" data-projects="<a href='https://github.com/lehmoans/manasimulations'>ManaSimulations / AutoFluent</a> — in development">Modular architecture</button>
             </div>
           </article>
+        </div>
         </div>
 
         <div class="crosslinks">
