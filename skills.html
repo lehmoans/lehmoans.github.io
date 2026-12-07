@@ -111,98 +111,85 @@
         </div>
 
         <div class="tree-root">
-          <small>Core professional identity</small>
-          <strong>Computational Engineering</strong>
-          <p>Physical understanding → mathematical formulation → numerical solution → engineering insight</p>
+          <small>Core skill group 01</small>
+          <strong>Simulation</strong>
+          <p>Engineering systems represented, solved and analysed computationally</p>
         </div>
         <div class="tree-trunk"></div>
 
         <div class="tree-grid">
           <article class="tree-card">
-            <small>Core domain 01</small>
-            <h3>Computational Fluid Dynamics</h3>
-            <p class="summary">Modelling fluid flow and extracting performance characteristics from simulated systems.</p>
+            <small>Simulation branch 01</small>
+            <h3>Computational Fluid Dynamics (CFD)</h3>
+            <p class="summary">Fluid flow, transport, pressure and velocity fields, and performance prediction.</p>
             <div class="skill-list">
               <button class="skill demonstrated" data-status="demonstrated" data-name="CFD setup and solution" data-detail="Demonstrated through ANSYS Fluent work on rotary heart-pump flow and high-Mach rocket-flow simulations.">CFD setup & solution</button>
-              <button class="skill applied" data-status="applied" data-name="Meshing" data-detail="Applied in Fluent, including rotational and stationary fluid regions for a rotary pump. Mesh strategy and quality remain important areas for deeper practice.">Meshing</button>
+              <button class="skill applied" data-status="applied" data-name="Meshing" data-detail="Applied in Fluent, including rotational and stationary fluid regions for a rotary pump.">Meshing</button>
               <button class="skill applied" data-status="applied" data-name="Turbulence modelling" data-detail="Applied a steady k-ω SST model in the rotary heart-pump CFD workflow.">Turbulence modelling</button>
-              <button class="skill applied" data-status="applied" data-name="Non-Newtonian rheology" data-detail="Used a power-law approximation for blood in the rotary pump model; further rheology work is an identified research direction.">Non-Newtonian rheology</button>
+              <button class="skill applied" data-status="applied" data-name="Non-Newtonian rheology" data-detail="Used a power-law approximation for blood in the rotary pump model.">Non-Newtonian rheology</button>
               <button class="skill applied" data-status="applied" data-name="High-Mach flow" data-detail="Contributed to high-Mach rocket-flow simulation as part of Monash High-Powered Rocketry's Dynamics team.">High-Mach flow</button>
-              <button class="skill interest" data-status="developing" data-name="Transient CFD" data-detail="Identified as a next modelling direction for more realistic pulsatile and mechanical-heart behaviour; not presented as a completed capability.">Transient CFD</button>
-              <button class="skill interest" data-status="developing" data-name="Low-Reynolds-number blood flow" data-detail="A stated research interest involving blood rheology and flow behaviour at low Reynolds numbers.">Low-Re blood flow</button>
-              <button class="skill applied" data-status="applied" data-name="CFD result interpretation" data-detail="Analysed simulation output for heart-pump and rocket projects, including recognising discrepancies with experimental results and model limitations.">Result interpretation</button>
+              <button class="skill interest" data-status="developing" data-name="Transient CFD" data-detail="A development direction for more realistic pulsatile and mechanical-heart behaviour.">Transient CFD</button>
+              <button class="skill interest" data-status="developing" data-name="Low-Reynolds-number blood flow" data-detail="Research interest involving blood rheology and flow behaviour at low Reynolds numbers.">Low-Reynolds-number flow</button>
+              <button class="skill applied" data-status="applied" data-name="CFD result interpretation" data-detail="Analysed simulation output for heart-pump and rocket projects, including discrepancies with experiments and model limitations.">Result interpretation</button>
             </div>
           </article>
 
           <article class="tree-card">
-            <small>Core domain 02</small>
-            <h3>Multiphysics & Structural Simulation</h3>
-            <p class="summary">Connecting fluid behaviour with deformable structures and mechanical response.</p>
+            <small>Simulation branch 02</small>
+            <h3>Finite Element Analysis (FEA)</h3>
+            <p class="summary">Structural response, deformation, material behaviour and stress analysis.</p>
             <div class="skill-list">
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Fluid–structure interaction" data-detail="Researched and conducted FSI simulations for a pulsatile heart-pump concept using ANSYS Workbench, successfully simulating small-deformation coupled systems.">Fluid–structure interaction</button>
-              <button class="skill applied" data-status="applied" data-name="Finite element analysis" data-detail="Listed in the CV with ANSYS Mechanical and Abaqus. The portfolio documents FEA challenges in the large-deformation heart-pump work.">Finite element analysis</button>
-              <button class="skill applied" data-status="applied" data-name="Hyperelastic materials" data-detail="Investigated hyperelastic material limitations while diagnosing convergence/solution difficulties in a membrane design requiring large elastic deformation.">Hyperelastic materials</button>
-              <button class="skill applied" data-status="applied" data-name="Coupled-domain modelling" data-detail="Designed the simulation method for a coupled fluid and structural heart-pump system; experience includes small-deformation coupling.">Coupled-domain modelling</button>
-              <button class="skill developing" data-status="developing" data-name="Large-deformation FSI" data-detail="A documented challenge rather than a demonstrated strength: the intended large membrane deformation could not be simulated reliably.">Large-deformation FSI</button>
-              <button class="skill developing" data-status="developing" data-name="User-defined functions" data-detail="Investigated UDF-based approaches for the FSI workflow; implementation complexity was a limiting factor.">User-defined functions</button>
-            </div>
-          </article>
-
-          <article class="tree-card">
-            <small>Core domain 03</small>
-            <h3>Numerical Modelling & Scientific Computing</h3>
-            <p class="summary">Turning governing behaviour into computational methods and assessing numerical outcomes.</p>
-            <div class="skill-list">
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Adaptive spatial solver" data-detail="Implemented an adaptive spatial solver for the viscoelastic liquid-bridge capstone project, reducing solve time by up to 40%.">Adaptive spatial solver</button>
-              <button class="skill demonstrated" data-status="demonstrated" data-name="High-performance computing" data-detail="Prepared and ran simulations on Monash's supercomputer / MonARCH environment for research and rocket projects.">High-performance computing</button>
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Six-degree-of-freedom simulation" data-detail="Maintained and added features to an in-house 6-DOF rocket flight simulator, including ballast calculation and slosh modelling.">6-DOF simulation</button>
-              <button class="skill applied" data-status="applied" data-name="Numerical verification awareness" data-detail="Identified discrepancies between CFD and experiment and recognised the need to refine assumptions and verify numerical approximations. A formal independent validation workflow is not claimed.">Verification awareness</button>
-              <button class="skill applied" data-status="applied" data-name="Model assumptions and limitations" data-detail="Documented limitations of steady moving-rotor CFD and investigated mesh, material and formulation causes of simulation failure.">Model assessment</button>
-              <button class="skill applied" data-status="applied" data-name="Simulation data analysis" data-detail="Analysed simulation and flight data to determine rocket performance and contributed analysis for engineering reports.">Simulation data analysis</button>
-              <button class="skill interest" data-status="developing" data-name="Numerical approximation methods" data-detail="An active learning and research direction connected to CFD verification, solver development and understanding numerical error.">Numerical methods</button>
-            </div>
-          </article>
-
-          <article class="tree-card">
-            <small>Core domain 04</small>
-            <h3>Scientific Software & Automation</h3>
-            <p class="summary">Using code to build repeatable engineering tools and reduce manual simulation work.</p>
-            <div class="skill-list">
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Python programming" data-detail="Self-taught through the high-powered rocketry simulation project and used in computational engineering work.">Python</button>
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Cython" data-detail="Listed in the CV as a programming language/tool. The portfolio does not yet describe a specific Cython project.">Cython</button>
-              <button class="skill demonstrated" data-status="demonstrated" data-name="HTML, CSS and JavaScript" data-detail="Listed in the CV and used to build this portfolio website.">HTML / CSS / JavaScript</button>
-              <button class="skill applied" data-status="applied" data-name="Bash and command-line workflows" data-detail="Bash is listed in the CV; HPC simulation experience also implies command-line workflow exposure.">Bash</button>
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Git and GitHub" data-detail="GitHub is listed in the CV and used to host engineering and portfolio projects.">Git / GitHub</button>
-              <button class="skill developing" data-status="developing" data-name="Simulation automation" data-detail="Being developed through AutoFluent: configuration-driven setup, execution and repeatable Fluent workflows across local, mock and HPC contexts.">Simulation automation</button>
-              <button class="skill developing" data-status="developing" data-name="Software architecture" data-detail="AutoFluent is described as a modular reusable framework. This is a developing software-engineering capability, not a claim of production-scale deployment.">Modular architecture</button>
-            </div>
-          </article>
-
-          <article class="tree-card">
-            <small>Supporting domain 05</small>
-            <h3>Mechanical Design & Engineering Tools</h3>
-            <p class="summary">CAD and engineering software that support the design-to-simulation workflow.</p>
-            <div class="skill-list">
-              <button class="skill applied" data-status="applied" data-name="SolidWorks" data-detail="SolidWorks Design Associate certification is listed in the CV.">SolidWorks</button>
-              <button class="skill applied" data-status="applied" data-name="AutoCAD" data-detail="AutoCAD is listed in the CV as a software skill.">AutoCAD</button>
-              <button class="skill applied" data-status="applied" data-name="ANSYS Fluent" data-detail="Used for CFD meshing and solution work in heart-pump and rocket-flow projects.">ANSYS Fluent</button>
-              <button class="skill applied" data-status="applied" data-name="ANSYS Workbench / Mechanical" data-detail="Workbench was used for FSI; ANSYS Mechanical is listed in the CV for FEA.">ANSYS Workbench / Mechanical</button>
+              <button class="skill applied" data-status="applied" data-name="Finite element analysis" data-detail="FEA is listed in the CV with ANSYS Mechanical and Abaqus. The portfolio also documents structural simulation challenges in the heart-pump work.">FEA</button>
+              <button class="skill applied" data-status="applied" data-name="Hyperelastic materials" data-detail="Investigated hyperelastic material limitations while diagnosing solution difficulties in a membrane design requiring large elastic deformation.">Hyperelastic materials</button>
+              <button class="skill applied" data-status="applied" data-name="Structural deformation" data-detail="Worked with structural deformation as part of the pulsatile heart-pump FSI method. Large membrane deformation remained a documented challenge.">Structural deformation</button>
+              <button class="skill developing" data-status="developing" data-name="Large-deformation analysis" data-detail="A development area: the intended large membrane deformation could not be simulated reliably in the documented project.">Large-deformation analysis</button>
+              <button class="skill applied" data-status="applied" data-name="ANSYS Mechanical" data-detail="Listed in the CV as an FEA tool; Workbench was used for the coupled heart-pump simulation workflow.">ANSYS Mechanical</button>
               <button class="skill applied" data-status="applied" data-name="Abaqus" data-detail="Listed in the CV under FEA software. No specific Abaqus project is detailed in the portfolio.">Abaqus</button>
             </div>
           </article>
 
           <article class="tree-card">
-            <small>Supporting domain 06</small>
-            <h3>Research & Engineering Communication</h3>
-            <p class="summary">Framing engineering questions, reviewing evidence and communicating technical outcomes.</p>
+            <small>Simulation branch 03</small>
+            <h3>Coupled / Multiphysics Simulation</h3>
+            <p class="summary">Connecting interacting physical domains, especially fluid flow and structural motion.</p>
             <div class="skill-list">
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Technical research" data-detail="Compiled research and contributed to the capstone article on hydrodynamic interactions in viscoelastic liquid bridges.">Technical research</button>
-              <button class="skill demonstrated" data-status="demonstrated" data-name="Technical reporting" data-detail="Contributed to competition reports and design-report submissions for Monash High-Powered Rocketry and Heart Hack.">Technical reporting</button>
-              <button class="skill applied" data-status="applied" data-name="Experimental comparison" data-detail="Compared simulation outputs with experimental results in the heart-pump project and identified significant discrepancies requiring further investigation.">Experimental comparison</button>
-              <button class="skill applied" data-status="applied" data-name="Problem diagnosis" data-detail="Investigated mesh settings, hyperelastic material limitations and modelling approaches when the large-deformation FSI model did not solve reliably.">Problem diagnosis</button>
-              <button class="skill applied" data-status="applied" data-name="Cross-disciplinary modelling" data-detail="Worked across mechanical engineering, biomedical device concepts, fluid mechanics and structural simulation.">Cross-disciplinary modelling</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Fluid–structure interaction" data-detail="Researched and conducted FSI simulations for a pulsatile heart-pump concept using ANSYS Workbench, successfully simulating small-deformation coupled systems.">Fluid–structure interaction</button>
+              <button class="skill applied" data-status="applied" data-name="Coupled-domain modelling" data-detail="Designed the simulation method for a coupled fluid and structural heart-pump system; experience includes small-deformation coupling.">Coupled-domain modelling</button>
+              <button class="skill developing" data-status="developing" data-name="Large-deformation FSI" data-detail="A documented challenge rather than a demonstrated strength: the intended large membrane deformation could not be simulated reliably.">Large-deformation FSI</button>
+              <button class="skill developing" data-status="developing" data-name="User-defined functions" data-detail="Investigated UDF-based approaches for the FSI workflow; implementation complexity was a limiting factor.">User-defined functions</button>
+              <button class="skill applied" data-status="applied" data-name="Model assessment" data-detail="Documented limitations of steady moving-rotor CFD and investigated mesh, material and formulation causes of simulation failure.">Model assessment</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Six-degree-of-freedom simulation" data-detail="Maintained and added features to an in-house 6-DOF rocket flight simulator, including ballast calculation and slosh modelling.">6-DOF system simulation</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Adaptive spatial solver" data-detail="Implemented an adaptive spatial solver for the viscoelastic liquid-bridge capstone project, reducing solve time by up to 40%.">Adaptive spatial solver</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="High-performance computing" data-detail="Prepared and ran simulations on Monash's supercomputer / MonARCH environment for research and rocket projects.">High-performance computing</button>
+              <button class="skill applied" data-status="applied" data-name="Verification awareness" data-detail="Identified discrepancies between CFD and experiment and recognised the need to refine assumptions and verify numerical approximations. A formal independent validation workflow is not claimed.">Verification awareness</button>
+              <button class="skill applied" data-status="applied" data-name="Simulation data analysis" data-detail="Analysed simulation and flight data to determine rocket performance and contributed analysis for engineering reports.">Simulation data analysis</button>
             </div>
           </article>
+
+          <article class="tree-card">
+            <small>Core skill group 02</small>
+            <h3>Coding</h3>
+            <p class="summary">Programming tools used to develop engineering models, process results and automate workflows.</p>
+            <div class="skill-list">
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Python" data-detail="Self-taught through the high-powered rocketry simulation project and used in computational engineering work, including solver and automation projects.">Python</button>
+              <button class="skill developing" data-status="developing" data-name="MATLAB" data-detail="Added as a coding skill at your direction. The portfolio evidence provided so far does not identify a specific MATLAB project or level of use, so this should be confirmed and supported with an example.">MATLAB</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Cython" data-detail="Listed in the CV as a programming language/tool. The portfolio does not yet describe a specific Cython project.">Cython</button>
+              <button class="skill applied" data-status="applied" data-name="Bash" data-detail="Bash is listed in the CV; HPC simulation experience also implies command-line workflow exposure.">Bash</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="Git and GitHub" data-detail="GitHub is listed in the CV and used to host engineering and portfolio projects.">Git / GitHub</button>
+              <button class="skill demonstrated" data-status="demonstrated" data-name="HTML, CSS and JavaScript" data-detail="Listed in the CV and used to build this portfolio website.">HTML / CSS / JavaScript</button>
+              <button class="skill developing" data-status="developing" data-name="Simulation automation" data-detail="Being developed through AutoFluent: configuration-driven setup, execution and repeatable Fluent workflows across local, mock and HPC contexts.">Simulation automation</button>
+              <button class="skill developing" data-status="developing" data-name="Modular software architecture" data-detail="AutoFluent is described as a modular reusable framework. This is a developing software-engineering capability, not a claim of production-scale deployment.">Modular architecture</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="crosslinks">
+          <h3>How the branches connect</h3>
+          <p><strong>Simulation → CFD</strong>: fluid mechanics, meshing, turbulence and rheology.</p>
+          <p><strong>Simulation → FEA</strong>: structural mechanics, stress, deformation and material behaviour.</p>
+          <p><strong>Simulation → Coupled</strong>: CFD + FEA → fluid–structure interaction and multiphysics.</p>
+          <p><strong>Coding → Python / MATLAB</strong>: numerical methods, data analysis, solver development and automation.</p>
+          <p><strong>Coding + Simulation</strong>: scientific computing, repeatable workflows and custom engineering tools.</p>
         </div>
 
         <div class="skill-detail" id="skill-detail" aria-live="polite">
